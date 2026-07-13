@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: ticketflow-api
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ticketflow}
+    username: ${SPRING_DATASOURCE_USERNAME:ticketflow}
+    password: ${SPRING_DATASOURCE_PASSWORD:ticketflow}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+    open-in-view: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-super-secret-key-32-bytes-min-length-1234}
+    expiration-ms: 3600000
+    refresh-expiration-ms: 604800000
+  upload:
+    dir: ${APP_UPLOAD_DIR:./uploads}
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:3000"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.ticketflow: INFO
